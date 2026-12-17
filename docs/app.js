@@ -46,7 +46,13 @@
         trigger.setAttribute("aria-expanded", "true");
       }
     });
-    wrap.querySelectorAll('a[role="menuitem"]').forEach((a) => a.addEventListener("click", closeDlMenus));
+    wrap.querySelectorAll('a[role="menuitem"]').forEach((a) => a.addEventListener("click", (e) => {
+      if (a.classList.contains("is-pending")) {
+        e.preventDefault();
+        return;
+      }
+      closeDlMenus();
+    }));
   });
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".dl-wrap")) closeDlMenus();
