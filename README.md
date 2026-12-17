@@ -36,8 +36,8 @@
 
 | 平台 | 界面框架 | 当前状态 | 说明 |
 | --- | --- | --- | --- |
-| **Windows (x64)** | 原生 **WinUI 3** | 已发布（v2.9.1） | 独立安装包，内置 .NET 与 Python / ARC 计算环境 |
-| **macOS** | 原生 **SwiftUI** | **即将上线** | 原生 macOS 体验，与 Windows 端 `.field` 工程文件完全互通 |
+| **Windows (x64)** | 原生 **WinUI 3** | 已发布 | 独立安装包，内置 .NET 与 Python / ARC 计算环境 |
+| **macOS** | 原生 **SwiftUI** | 已发布 | 原生 macOS 体验，与 Windows 端 `.field` 工程文件完全互通 |
 
 ---
 
@@ -46,12 +46,12 @@
 请前往本仓库右侧的 **[Releases](../../releases)** 页面下载最新版 Windows 安装程序：
 
 - 最新版本：**v2.9.1**
-- 安装文件：`Field-2.9.1-Setup-x64.exe`（64 位 Windows 安装版）
-- 校验文件：`SHA256SUMS.txt`
+- 安装文件：`Field-2.9.1-Setup-x64.exe`（64 位 Windows 安装版）、
+
 
 ### 系统要求
 
-- **操作系统**：Windows 10（1809 及以上）或 Windows 11（64 位 x64）
+- **操作系统**：Windows 11（64 位 x64）、macOS26及以上
 - **运行环境**：安装包已内置 .NET 与 Python / ARC 计算依赖，**无需单独安装运行环境**
 - **硬件驱动**（仅实时采集需要）：使用 PicoScope 示波器实时采集前请安装官方 [PicoSDK 驱动](https://www.picotech.com/downloads)
 
