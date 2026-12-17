@@ -1,0 +1,12 @@
+# Closed-source distribution repository — never commit binaries or source files
+*.exe
+*.msi
+*.zip
+*.7z
+*.cs
+*.csproj
+*.sln
+*.py
+*.xaml
+.DS_Store
+Thumbs.db
