@@ -558,6 +558,10 @@ code {
   gap: 6px;
 }
 
+.wb-group[hidden] {
+  display: none !important;
+}
+
 .wb-label { font-size: 10px; color: var(--faint); margin-right: 4px; }
 
 .wb-btn {
@@ -648,19 +652,29 @@ code {
   border-color: rgba(36, 89, 137, 0.55);
 }
 
-/* Subtle interactive hint badge in top-right corner of the mockup */
-.mockup-hint-pill {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 4;
-  padding: 5px 10px;
-  background: rgba(16, 16, 20, 0.78);
-  color: #f2f1ee;
-  font-family: "JetBrains Mono", "Noto Sans SC", monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  pointer-events: none;
+/* Inline code styling for .field / csv / quantum notation */
+code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--line);
+}
+
+.meta-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta-hint-tag {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--accent-ink);
+  font-size: 10px;
 }
 
 .workbench-meta {

@@ -194,7 +194,7 @@
             </div>
           </summary>
           <div class="card-drawer">
-            <p class="card-desc">支持示波器实时运行/单次触发与本地波形归档，极简工程仅含 `.field` 与 `csv` 文件夹，Windows 与 macOS 间直接打开互通。</p>
+            <p class="card-desc">支持示波器实时运行/单次触发与本地波形归档，极简工程仅含 <code>.field</code> 与 <code>csv</code> 文件夹，Windows 与 macOS 间直接打开互通。</p>
             <ul class="spec-checklist">
               <li>PicoScope 双通道实时采集</li>
               <li>二阶低通滤波、帧平均与标尺</li>
@@ -231,7 +231,7 @@
             </div>
           </summary>
           <div class="card-drawer">
-            <p class="card-desc">EIT 频率标定系数可多次平均并全局同步至 Stark shift 与 ATS 页面；AC/DC-Stark 自动根据 `L / j` 列出全部 `mⱼ` 子能级并在图上双行标注频移与电场。</p>
+            <p class="card-desc">EIT 频率标定系数可多次平均并全局同步至 Stark shift 与 ATS 页面；AC/DC-Stark 自动根据 <code>L / j</code> 列出全部 <code>mⱼ</code> 子能级并在图上双行标注频移与电场。</p>
             <ul class="spec-checklist">
               <li>EIT 双峰自动/手动拟合与均值应用</li>
               <li>Stark shift 选峰频差与按文件分组平均</li>
@@ -365,14 +365,16 @@
         <div class="field-mockup" id="fieldMockup">
           <img id="fieldScreenImg" class="field-mockup-img" src="./assets/screens/01-scope.webp" alt="Field 采集模式界面" />
           <div class="hotspot-layer" id="hotspotLayer" aria-label="Field 左侧导航交互区"></div>
-          <span class="mockup-hint-pill" id="mockupHint">点击左侧导航栏切换页面</span>
         </div>
       </div>
 
       <!-- Page Description & Controls Footer -->
       <div class="workbench-meta">
         <div class="meta-info">
-          <span class="hud-label" id="wbStatus">PAGE 01 / 15 · 采集模式</span>
+          <div class="meta-status-row">
+            <span class="hud-label" id="wbStatus">PAGE 01 / 15 · 采集模式</span>
+            <span class="meta-hint-tag hud-label" id="mockupHint">点击左侧导航栏切换页面</span>
+          </div>
           <p class="meta-desc" id="wbDesc">实时连接 PicoScope 示波器或回放演示波形，支持双通道滤波、标尺测量、导出 CSV/PNG 及一键发送至各拟合页。</p>
         </div>
         <div class="meta-controls">
