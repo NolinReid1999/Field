@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Windows（原生 WinUI 3 · 已发布） · macOS（原生 SwiftUI · 即将上线）</strong>
+  <strong>Windows（原生 WinUI 3 ） · macOS（原生 SwiftUI ）</strong>
 </p>
 
 <p align="center">
