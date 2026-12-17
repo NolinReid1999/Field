@@ -46,7 +46,7 @@
 请前往本仓库右侧的 **[Releases](../../releases)** 页面下载最新版 Windows 安装程序：
 
 - 最新版本：**v2.9.1**
-- 安装文件：`Field-2.9.1-Setup-x64.exe`（64 位 Windows 安装版）、
+- 安装文件：Field-2.9.1-Setup-x64.exe、Field-2.9.1-Mac.dmg
 
 
 ### 系统要求
