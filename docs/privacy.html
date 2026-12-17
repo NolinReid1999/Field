@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Field-Rydberg Atom Sensor Toolkit 隐私政策（简体中文 / English）。" />
+  <meta name="referrer" content="no-referrer" />
+  <title>隐私政策 · Field-Rydberg Atom Sensor Toolkit</title>
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("field-web-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    .policy-topbar { position: sticky; top: 0; z-index: 45; min-height: 52px; }
+    .edition-bar { top: 52px; z-index: 30; }
+    article.page { scroll-margin-top: 52px; }
+    .policy-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .policy-pill {
+      display: inline-flex; align-items: center; padding: 6px 12px;
+      border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--ink);
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .policy-pill:hover { background: var(--invert-bg); color: var(--invert-fg); border-color: var(--invert-bg); }
+    .policy-hero {
+      padding: 52px 36px 42px;
+      background-image:
+        linear-gradient(to right, var(--dot-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--dot-grid) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .policy-hero h1 {
+      font-family: "Archivo", "Noto Sans SC", sans-serif;
+      font-size: clamp(30px, 4.4vw, 50px);
+      font-weight: 600; letter-spacing: -0.03em; line-height: 1.1;
+      color: var(--ink-strong); margin: 12px 0 8px;
+    }
+    .policy-sub { font-size: clamp(16px, 1.8vw, 20px); font-weight: 600; color: var(--accent-ink); margin-bottom: 14px; }
+    .policy-dates { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); }
+    .edition-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 1px; background: var(--line); }
+    .edition-toc { background: var(--bg); padding: 26px 22px; }
+    .toc-sticky { position: sticky; top: 108px; }
+    .toc-label { color: var(--faint); margin-bottom: 12px; display: block; }
+    .edition-toc ul { list-style: none; border-top: 1px solid var(--line); }
+    .edition-toc li a {
+      display: block; padding: 9px 6px; border-bottom: 1px solid var(--line);
+      font-size: 13px; color: var(--muted);
+      transition: background-color 0.14s ease, color 0.14s ease, padding-left 0.14s ease;
+    }
+    .edition-toc li a:hover { background: var(--bg-raised); color: var(--accent-ink); padding-left: 10px; }
+    .edition-body { background: var(--bg-raised); padding: 32px 36px 44px; display: flex; flex-direction: column; gap: 28px; }
+    .policy-sec { scroll-margin-top: 112px; }
+    .policy-sec h2 {
+      font-family: "Archivo", "Noto Sans SC", sans-serif;
+      font-size: 19px; font-weight: 600; color: var(--ink-strong);
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .policy-sec p { font-size: 14.5px; line-height: 1.8; color: var(--muted); margin-bottom: 10px; }
+    .policy-sec ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; display: flex; flex-direction: column; gap: 6px; }
+    .policy-sec strong { color: var(--ink-strong); }
+    @media (max-width: 860px) {
+      .edition-grid { grid-template-columns: 1fr; }
+      .edition-toc { display: none; }
+      .edition-body { padding: 24px 20px 32px; }
+      .policy-hero { padding: 36px 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hud-bar policy-topbar">
+      <span class="hud-label">FIELD · PRIVACY POLICY</span>
+      <div class="policy-top-actions">
+        <a href="#zh" class="policy-pill">中文版</a>
+        <a href="#en" class="policy-pill">ENGLISH</a>
+        <a href="./index.html" class="policy-pill">← 返回主页</a>
+        <button type="button" class="policy-pill" id="themeToggle">主题切换</button>
+      </div>
+    </header>
+
+    <section class="policy-hero">
+      <span class="hud-label hud-faint">LOCAL-FIRST · ZERO TELEMETRY · OFFLINE SCIENTIFIC WORKBENCH</span>
+      <h1>Field 隐私政策 · Privacy Policy</h1>
+      <p class="policy-sub">Field-Rydberg Atom Sensor Toolkit（Windows WinUI 3 / macOS SwiftUI）</p>
+      <div class="policy-dates hud-label">
+        <span>EFFECTIVE: 2026-12-17</span>
+        <span>DEVELOPER: NOLINREID</span>
+        <span>DATA COLLECTION: NONE</span>
+      </div>
+    </section>
+
+    <!-- Simplified Chinese Edition -->
+    <article id="zh" class="page">
+      <div class="hud-bar edition-bar">
+        <span class="hud-label">01 / 简体中文版</span>
+        <span class="hud-label hud-muted">SIMPLIFIED CHINESE EDITION</span>
+      </div>
+      <div class="edition-grid">
+        <aside class="edition-toc">
+          <div class="toc-sticky">
+            <span class="hud-label toc-label">目录 · CONTENTS</span>
+            <ul>
+              <li><a href="#zh-1">1. 核心原则（本地离线）</a></li>
+              <li><a href="#zh-2">2. 我们不收集的信息</a></li>
+              <li><a href="#zh-3">3. 本地文件与工程数据</a></li>
+              <li><a href="#zh-4">4. 硬件连接与本地计算</a></li>
+              <li><a href="#zh-5">5. 与 CurvePlot 的本地联动</a></li>
+              <li><a href="#zh-6">6. 联系方式</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="edition-body">
+          <section id="zh-1" class="policy-sec">
+            <h2>1. 核心原则（本地离线）</h2>
+            <p><strong>Field-Rydberg Atom Sensor Toolkit</strong>（以下简称“Field”）是一款面向里德堡原子电场测量实验的本地桌面软件。我们严格坚持 <strong>Local-First（本地优先）</strong> 原则：所有示波器采集、波形拟合、Stark 能级计算、噪声谱分析、灵敏度标定与 ARC 原子参数计算均在您的本机离线完成。</p>
+          </section>
+          <section id="zh-2" class="policy-sec">
+            <h2>2. 我们不收集的信息</h2>
+            <ul>
+              <li>无需注册账号或登录，不收集姓名、邮箱、手机号或任何个人身份信息。</li>
+              <li>不嵌入任何第三方统计分析、广告或崩溃遥测 SDK，不追踪您的使用习惯。</li>
+              <li>不会向开发者或任何外部服务器上传您的实验波形、CSV 数据、`.field` 工程文件、拟合参数或导出图像。</li>
+            </ul>
+          </section>
+          <section id="zh-3" class="policy-sec">
+            <h2>3. 本地文件与工程数据</h2>
+            <p>Field 仅读写您主动导入、保存或指定的本地目录文件，包括 `.field` 工程文件、`csv` 波形文件夹、导出的 CSV/PNG 结果以及本机偏好设置（例如主题外观、默认工程路径、全局线性拟合方式与可选示波器记忆设置）。您可随时在本地删除这些文件或卸载软件。</p>
+          </section>
+          <section id="zh-4" class="policy-sec">
+            <h2>4. 硬件连接与本地计算</h2>
+            <ul>
+              <li><strong>PicoScope 示波器采集</strong>：仅在您主动启用实时采集时，通过本机安装的官方 PicoSDK 驱动与 USB 连接的示波器进行本地通信。</li>
+              <li><strong>ARC 与 Welch 频谱计算</strong>：通过软件内置的本地 Python 运行环境在本机执行数值计算，全程不产生任何外部网络请求。</li>
+            </ul>
+          </section>
+          <section id="zh-5" class="policy-sec">
+            <h2>5. 与 CurvePlot 的本地联动</h2>
+            <p>当您主动点击“在 Curve 中编辑”时，Field 仅通过本机临时文件/进程调用与您本机已安装的 CurvePlot 交换当前波形数据；未触发该操作时不与任何外部程序通信。</p>
+          </section>
+          <section id="zh-6" class="policy-sec">
+            <h2>6. 联系方式</h2>
+            <p>如对本隐私政策有任何疑问，请通过 GitHub 仓库 <a href="https://github.com/NolinReid1999/Field" target="_blank" rel="noopener noreferrer" style="color: var(--accent-ink); text-decoration: underline;">github.com/NolinReid1999/Field</a> 提交 Issue 与开发者（NolinReid）联系。</p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <!-- English Edition -->
+    <article id="en" class="page page-footer" lang="en">
+      <div class="hud-bar edition-bar">
+        <span class="hud-label">02 / ENGLISH EDITION</span>
+        <span class="hud-label hud-muted">ENGLISH SUMMARY</span>
+      </div>
+      <div class="edition-grid">
+        <aside class="edition-toc">
+          <div class="toc-sticky">
+            <span class="hud-label toc-label">CONTENTS</span>
+            <ul>
+              <li><a href="#en-1">1. Local-First Principle</a></li>
+              <li><a href="#en-2">2. Data We Do Not Collect</a></li>
+              <li><a href="#en-3">3. Local Files &amp; Hardware</a></li>
+              <li><a href="#en-4">4. Contact</a></li>
+            </ul>
+          </div>
+        </aside>
+        <div class="edition-body">
+          <section id="en-1" class="policy-sec">
+            <h2>1. Local-First Principle</h2>
+            <p><strong>Field-Rydberg Atom Sensor Toolkit</strong> operates entirely offline on your local computer. Waveform capture, spectral fitting, Stark shift modeling, Welch noise analysis, sensitivity calibration, and ARC atomic calculations run exclusively on your device.</p>
+          </section>
+          <section id="en-2" class="policy-sec">
+            <h2>2. Data We Do Not Collect</h2>
+            <ul>
+              <li>No user accounts, sign-in, or personal identifiers are required or collected.</li>
+              <li>No analytics, telemetry, crash reporting, or advertising SDKs are bundled.</li>
+              <li>Your experimental waveforms, CSV files, <code>.field</code> projects, and exported charts are never uploaded to external servers.</li>
+            </ul>
+          </section>
+          <section id="en-3" class="policy-sec">
+            <h2>3. Local Files, Hardware &amp; Companion Interop</h2>
+            <p>Field reads and writes only the local files and folders you explicitly choose, alongside local application preferences stored on your device. Live oscilloscope acquisition communicates locally with connected PicoScope devices via the official local PicoSDK driver, and optional CurvePlot editing exchanges data strictly locally on the same machine.</p>
+          </section>
+          <section id="en-4" class="policy-sec">
+            <h2>4. Contact</h2>
+            <p>For privacy questions, please open an issue at <a href="https://github.com/NolinReid1999/Field" target="_blank" rel="noopener noreferrer" style="color: var(--accent-ink); text-decoration: underline;">github.com/NolinReid1999/Field</a>.</p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="bottom-bar">
+        <div class="bottom-brand">
+          <img src="./assets/app-icon.png" alt="" width="20" height="20" class="bottom-icon" />
+          <span class="hud-label">© 2026 FIELD-RYDBERG ATOM SENSOR TOOLKIT · NOLINREID</span>
+        </div>
+        <div class="bottom-right">
+          <a href="./index.html" class="hud-label">← 返回官网主页</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      btn && btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("field-web-theme", next); } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

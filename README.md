@@ -12,6 +12,14 @@
   <strong>Windows（原生 WinUI 3 · 已发布） · macOS（原生 SwiftUI · 即将上线）</strong>
 </p>
 
+<p align="center">
+  <a href="https://nolinreid1999.github.io/Field/">官方网站与全页面交互预览</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/NolinReid1999/Field/releases">下载安装包</a>
+  &nbsp;·&nbsp;
+  <a href="https://nolinreid1999.github.io/Field/privacy.html">隐私政策</a>
+</p>
+
 ---
 
 ## 核心功能

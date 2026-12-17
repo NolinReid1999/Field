@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field — Field-Rydberg Atom Sensor Toolkit</title>
+  <meta name="description" content="Field-Rydberg Atom Sensor Toolkit：面向里德堡原子电场测量的一体化科研桌面平台，集示波器采集、光谱拟合、Stark 能级计算、噪声谱分析、灵敏度标定与 ARC 原子计算于一体。" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("field-web-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Right-edge Vertical Drafting Ruler -->
+  <aside class="draft-ruler" aria-label="页面进度标尺">
+    <div class="ruler-track">
+      <div class="ruler-ticks" aria-hidden="true"></div>
+      <div class="ruler-needle" id="rulerNeedle">
+        <span class="ruler-pct" id="rulerPct">000%</span>
+      </div>
+    </div>
+    <nav class="ruler-anchors" aria-label="章节跳转">
+      <a href="#overview" class="ruler-link is-active" data-section="overview">01 概览</a>
+      <a href="#features" class="ruler-link" data-section="features">02 功能</a>
+      <a href="#interface" class="ruler-link" data-section="interface">03 界面</a>
+      <a href="#about" class="ruler-link" data-section="about">04 关于</a>
+    </nav>
+  </aside>
+
+  <main class="shell">
+
+    <!-- ============================================================
+         01 / HERO — Centered Scientific Identity & Downloads
+         ============================================================ -->
+    <section id="overview" class="page page-hero">
+      <div class="hud-bar">
+        <span class="hud-label">01 / FIELD-RYDBERG ATOM SENSOR TOOLKIT</span>
+        <span class="hud-label hud-muted">V2.9.1 · WINUI 3 &amp; SWIFTUI (SOON)</span>
+      </div>
+
+      <div class="hero-stage">
+        <span class="tick tick-tl" aria-hidden="true"></span>
+        <span class="tick tick-tr" aria-hidden="true"></span>
+        <span class="tick tick-bl" aria-hidden="true"></span>
+        <span class="tick tick-br" aria-hidden="true"></span>
+
+        <div class="hero-core">
+          <div class="hero-icon-wrap">
+            <img src="./assets/app-icon.png" alt="Field-Rydberg Atom Sensor Toolkit 图标" class="hero-icon" width="96" height="96" />
+          </div>
+
+          <p class="hero-eyebrow hud-label">RYDBERG ATOM ELECTRIC-FIELD MEASUREMENT WORKBENCH · V2.9.1</p>
+
+          <h1 class="hero-title">Field</h1>
+          <p class="hero-fullname">Field-Rydberg Atom Sensor Toolkit</p>
+
+          <p class="hero-lead">面向里德堡原子电场测量的一体化科研实验平台。</p>
+          <p class="hero-desc">
+            将示波器实时采集、210 万点本地波形管理、EIT 与 Stark 能级标定、低频/微波线性拟合、Welch 噪声谱、电场灵敏度换算与内置 ARC 原子计算器整合在同一原生桌面工作台中。
+          </p>
+
+          <div class="hero-cta-stack">
+            <div class="hero-actions">
+              <!-- Windows Download Dropdown -->
+              <div class="dl-wrap">
+                <button type="button" class="btn btn-primary dl-trigger" aria-label="下载 Windows 版" aria-expanded="false" aria-haspopup="menu">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
+                  <span>下载 Windows（WinUI 3）</span>
+                  <span class="dl-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="dl-menu" role="menu" aria-label="Windows 下载渠道">
+                  <div class="dl-menu-head hud-label">WINDOWS X64 · V2.9.1</div>
+                  <a class="dl-item" role="menuitem" href="https://github.com/NolinReid1999/Field/releases/download/v2.9.1/Field-2.9.1-Setup-x64.exe" target="_blank" rel="noopener noreferrer">
+                    <span>直接下载安装包</span>
+                    <small>Setup-x64.exe ↗</small>
+                  </a>
+                  <a class="dl-item" role="menuitem" href="https://github.com/NolinReid1999/Field/releases/latest" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub Releases</span>
+                    <small>含 SHA-256 校验 ↗</small>
+                  </a>
+                </div>
+              </div>
+
+              <!-- macOS Upcoming Dropdown -->
+              <div class="dl-wrap">
+                <button type="button" class="btn btn-outline dl-trigger" aria-label="macOS 版即将上线" aria-expanded="false" aria-haspopup="menu">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+                  <span>macOS（SwiftUI · 即将上线）</span>
+                  <span class="dl-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="dl-menu" role="menu" aria-label="macOS 版本状态">
+                  <div class="dl-menu-head hud-label">MACOS · NATIVE SWIFTUI</div>
+                  <div class="dl-item is-pending" role="menuitem" aria-disabled="true">
+                    <span>macOS 原生版</span>
+                    <small>即将上线</small>
+                  </div>
+                  <div class="dl-item is-pending" role="menuitem" aria-disabled="true">
+                    <span>.field 工程格式</span>
+                    <small>与 Windows 完全互通</small>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://github.com/NolinReid1999/Field" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span>GitHub ↗</span>
+              </a>
+
+              <button type="button" class="btn btn-outline btn-icon-only" id="themeToggleTop" title="切换浅色纸面 / 深色蓝图主题" aria-label="切换明暗主题">
+                <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </button>
+            </div>
+
+            <a href="https://noliverse.nolinreid.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-noliverse">
+              <span class="noliverse-dot" aria-hidden="true"></span>
+              <span>Welcome to Noliverse</span>
+              <span class="noliverse-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segmented Spec Strip -->
+      <div class="spec-strip">
+        <div class="spec-cell">
+          <span class="spec-key hud-label">WINDOWS EDITION</span>
+          <span class="spec-val">原生 WinUI 3 · .NET 10（v2.9.1 已发布）</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key hud-label">MACOS EDITION</span>
+          <span class="spec-val">原生 SwiftUI（即将上线 · .field 互通）</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key hud-label">COMPUTE RUNTIME</span>
+          <span class="spec-val">内置 Python / ARC 与 Welch 频谱引擎</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key hud-label">DISTRIBUTION &amp; PRIVACY</span>
+          <span class="spec-val">100% 本地离线运算 · 零遥测 · 闭源分发</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 / CORE FEATURES — 2x2 Expandable Scientific Modules
+         ============================================================ -->
+    <section id="features" class="page">
+      <div class="hud-bar">
+        <span class="hud-label">02 / 核心功能</span>
+        <span class="hud-label hud-muted">FOUR RESEARCH MODULES · CLICK TO EXPAND</span>
+      </div>
+
+      <div class="section-intro">
+        <h2 class="section-title">覆盖里德堡原子电场测量<span class="accent-ink">全流程</span>。</h2>
+        <p class="section-sub">从示波器采波、光谱拟合到能级反演与灵敏度评估，所有步骤在统一工程内闭环完成。点击任意卡片展开明细。</p>
+      </div>
+
+      <div class="lineup-grid">
+        <!-- Module 01 -->
+        <details class="craft-card" style="--app:#245989; --app-ink:#1b4973;" open>
+          <summary class="card-summary">
+            <div class="card-bar"></div>
+            <div class="card-head">
+              <div class="card-head-left">
+                <span class="card-num">01</span>
+                <span class="hud-label card-cat">ACQUISITION &amp; WORKSPACE</span>
+              </div>
+              <span class="card-expand-indicator hud-label" aria-hidden="true">
+                <span class="expand-text-closed">展开 +</span>
+                <span class="expand-text-open">收起 ×</span>
+              </span>
+            </div>
+            <div class="card-face">
+              <div class="card-title-row">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h3 class="card-title"><span>采集模式与</span><span class="card-title-accent">本地工程</span></h3>
+              </div>
+              <p class="card-lead">PicoScope 实时双通道采集、210 万点 CSV 导入与跨平台 .field 工程管理</p>
+            </div>
+          </summary>
+          <div class="card-drawer">
+            <p class="card-desc">支持示波器实时运行/单次触发与本地波形归档，极简工程仅含 `.field` 与 `csv` 文件夹，Windows 与 macOS 间直接打开互通。</p>
+            <ul class="spec-checklist">
+              <li>PicoScope 双通道实时采集</li>
+              <li>二阶低通滤波、帧平均与标尺</li>
+              <li>单文件支持最高 210 万采样点</li>
+              <li>CSV 导入向导与多列 X/Y 轴指定</li>
+              <li>按分组管理、按月筛选与实时搜索</li>
+              <li>与 CurvePlot 一键双向联动编辑</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Module 02 -->
+        <details class="craft-card" style="--app:#0f766e; --app-ink:#115e59;" open>
+          <summary class="card-summary">
+            <div class="card-bar"></div>
+            <div class="card-head">
+              <div class="card-head-left">
+                <span class="card-num">02</span>
+                <span class="hud-label card-cat">EIT &amp; STARK SPECTROSCOPY</span>
+              </div>
+              <span class="card-expand-indicator hud-label" aria-hidden="true">
+                <span class="expand-text-closed">展开 +</span>
+                <span class="expand-text-open">收起 ×</span>
+              </span>
+            </div>
+            <div class="card-face">
+              <div class="card-title-row">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M5 17c2.5 0 3.5-10 5-10s2 7 3.5 7 2-11 3.5-11 1.5 14 3 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <h3 class="card-title"><span>EIT 标定与</span><span class="card-title-accent">Stark 能级谱</span></h3>
+              </div>
+              <p class="card-lead">自动/手动双峰拟合、频移标定及 AC-Stark / DC-Stark 电场反演</p>
+            </div>
+          </summary>
+          <div class="card-drawer">
+            <p class="card-desc">EIT 频率标定系数可多次平均并全局同步至 Stark shift 与 ATS 页面；AC/DC-Stark 自动根据 `L / j` 列出全部 `mⱼ` 子能级并在图上双行标注频移与电场。</p>
+            <ul class="spec-checklist">
+              <li>EIT 双峰自动/手动拟合与均值应用</li>
+              <li>Stark shift 选峰频差与按文件分组平均</li>
+              <li>AC-Stark 多 mⱼ 交流能级扫描与反推</li>
+              <li>DC-Stark 静电场能级谱与极化率分析</li>
+              <li>频移与场强双行标注与交点导出</li>
+              <li>各绘图区支持坐标轴标题自定义</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Module 03 -->
+        <details class="craft-card" style="--app:#b45309; --app-ink:#92400e;">
+          <summary class="card-summary">
+            <div class="card-bar"></div>
+            <div class="card-head">
+              <div class="card-head-left">
+                <span class="card-num">03</span>
+                <span class="hud-label card-cat">CALIBRATION &amp; SENSITIVITY</span>
+              </div>
+              <span class="card-expand-indicator hud-label" aria-hidden="true">
+                <span class="expand-text-closed">展开 +</span>
+                <span class="expand-text-open">收起 ×</span>
+              </span>
+            </div>
+            <div class="card-face">
+              <div class="card-title-row">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M4 19V5M6 16l12-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="13.8" r="1.6" fill="currentColor"/><circle cx="15" cy="9.2" r="1.6" fill="currentColor"/></svg>
+                </span>
+                <h3 class="card-title"><span>低频、微波标定与</span><span class="card-title-accent">灵敏度</span></h3>
+              </div>
+              <p class="card-lead">Sin 正弦拟合、ATS 场强、线性拟合约束、Welch 噪声谱与 k₁/k₂ 灵敏度</p>
+            </div>
+          </summary>
+          <div class="card-drawer">
+            <p class="card-desc">覆盖低频工频/外差标定与微波 ATS 线性标定，支持固定横/纵截距与固定斜率约束；联动 Welch 噪声谱自动换算各频点电场灵敏度并一键复制。</p>
+            <ul class="spec-checklist">
+              <li>Sin 正弦拟合与固定频率模式</li>
+              <li>ATS 劈裂场强计算与功率分组平均</li>
+              <li>低频工频/外差与微波线性标定</li>
+              <li>支持固定截距、过原点与固定斜率</li>
+              <li>Welch ASD/PSD 与 Hz/kHz/MHz 标注</li>
+              <li>k₁/k₂ 联合灵敏度卡片与一键复制</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Module 04 -->
+        <details class="craft-card" style="--app:#6d28d9; --app-ink:#5b21b6;">
+          <summary class="card-summary">
+            <div class="card-bar"></div>
+            <div class="card-head">
+              <div class="card-head-left">
+                <span class="card-num">04</span>
+                <span class="hud-label card-cat">EMBEDDED ARC &amp; CALCULATOR</span>
+              </div>
+              <span class="card-expand-indicator hud-label" aria-hidden="true">
+                <span class="expand-text-closed">展开 +</span>
+                <span class="expand-text-open">收起 ×</span>
+              </span>
+            </div>
+            <div class="card-face">
+              <div class="card-title-row">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <h3 class="card-title"><span>内置 ARC 与</span><span class="card-title-accent">实验计算器</span></h3>
+              </div>
+              <p class="card-lead">无需配置 Python 环境，开箱即用的里德堡原子参数与实验单位换算</p>
+            </div>
+          </summary>
+          <div class="card-drawer">
+            <p class="card-desc">安装包内置完整 ARC（Alkali Rydberg Calculator）运行环境，量子数 n/L/j 同行均分、mⱼ 按钮直选，图表与数据支持 CSV / PNG 导出。</p>
+            <ul class="spec-checklist">
+              <li>单光子跃迁频率、偶极矩与 Rabi 频率</li>
+              <li>双光子阶梯激发 / EIT 参数与光频移</li>
+              <li>邻近微波 / RF 跃迁批量检索与排序</li>
+              <li>对态相互作用能级与 C₆ / 阻塞半径</li>
+              <li>寿命、塞曼、波函数电子云与蒸汽池</li>
+              <li>射频功率、噪声 ASD、场强与光学换算</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 / INTERACTIVE FULL-APP WINDOW — Click Sidebar Directly
+         ============================================================ -->
+    <section id="interface" class="page">
+      <div class="hud-bar">
+        <span class="hud-label">03 / 全页面交互浏览</span>
+        <span class="hud-label hud-muted">15 WORKSPACE PAGES · CLICK SIDEBAR DIRECTLY</span>
+      </div>
+
+      <div class="section-intro">
+        <h2 class="section-title">一张完整界面，直接点选左侧<span class="accent-ink">切换全部页面</span>。</h2>
+        <p class="section-sub">下方为 Field v2.9.1 实机全页面截图整合视图。直接点击画面左侧的导航栏即可像操作真实软件一样切换全部 15 个页面（进入 ARC Calculator 后还可直接点击顶部 6 个子标签）。</p>
+      </div>
+
+      <!-- Compact Category / ARC Sub-tab Toolbar -->
+      <div class="workbench-toolbar">
+        <div class="wb-group" id="quickGroupBar" role="tablist" aria-label="快捷分组跳转">
+          <span class="wb-label hud-label">SECTION</span>
+          <button type="button" class="wb-btn is-active" data-jump="scope">工作台</button>
+          <button type="button" class="wb-btn" data-jump="eit">StarkShift</button>
+          <button type="button" class="wb-btn" data-jump="sin">低频测量</button>
+          <button type="button" class="wb-btn" data-jump="ats">微波测量</button>
+          <button type="button" class="wb-btn" data-jump="settings">应用设置</button>
+        </div>
+
+        <div class="wb-group" id="arcSubToolbar" hidden role="tablist" aria-label="ARC Calculator 子页面">
+          <span class="wb-label hud-label">ARC TAB</span>
+          <button type="button" class="wb-btn" data-arc-tab="arc-calc">计算器</button>
+          <button type="button" class="wb-btn is-active" data-arc-tab="arc-single">单光子跃迁</button>
+          <button type="button" class="wb-btn" data-arc-tab="arc-two">双光子 / EIT</button>
+          <button type="button" class="wb-btn" data-arc-tab="arc-nearby">邻近微波</button>
+          <button type="button" class="wb-btn" data-arc-tab="arc-pair">对态相互作用</button>
+          <button type="button" class="wb-btn" data-arc-tab="arc-atomic">原子属性</button>
+        </div>
+      </div>
+
+      <!-- Mobile Select Fallback -->
+      <div class="mobile-page-select">
+        <select id="mobilePageSelect" aria-label="选择要预览的页面"></select>
+      </div>
+
+      <!-- Unified Interactive Field Window -->
+      <div class="workbench-stage">
+        <div class="field-mockup" id="fieldMockup">
+          <img id="fieldScreenImg" class="field-mockup-img" src="./assets/screens/01-scope.webp" alt="Field 采集模式界面" />
+          <div class="hotspot-layer" id="hotspotLayer" aria-label="Field 左侧导航交互区"></div>
+          <span class="mockup-hint-pill" id="mockupHint">点击左侧导航栏切换页面</span>
+        </div>
+      </div>
+
+      <!-- Page Description & Controls Footer -->
+      <div class="workbench-meta">
+        <div class="meta-info">
+          <span class="hud-label" id="wbStatus">PAGE 01 / 15 · 采集模式</span>
+          <p class="meta-desc" id="wbDesc">实时连接 PicoScope 示波器或回放演示波形，支持双通道滤波、标尺测量、导出 CSV/PNG 及一键发送至各拟合页。</p>
+        </div>
+        <div class="meta-controls">
+          <button type="button" class="wb-btn hud-label" id="prevPageBtn" aria-label="上一页">← PREV</button>
+          <button type="button" class="wb-btn hud-label" id="nextPageBtn" aria-label="下一页">NEXT →</button>
+          <button type="button" class="wb-btn hud-label" id="zoomPageBtn" aria-label="放大当前截图">放大 ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 / ABOUT, PRIVACY & FOOTER
+         ============================================================ -->
+    <section id="about" class="page page-footer">
+      <div class="hud-bar">
+        <span class="hud-label">04 / 关于与隐私</span>
+        <span class="hud-label hud-muted">CLOSED SOURCE · LOCAL-FIRST · PRIVACY</span>
+      </div>
+
+      <div class="footer-grid">
+        <!-- Column 1: About Field -->
+        <div class="footer-cell">
+          <span class="hud-label cell-kicker">01 / ABOUT FIELD</span>
+          <h3 class="footer-heading">关于 Field</h3>
+          <p class="footer-text">
+            <strong>Field-Rydberg Atom Sensor Toolkit</strong> 专为里德堡原子电场传感与光谱实验设计，坚持原生界面性能与离线科研数据安全。
+          </p>
+          <dl class="about-list">
+            <div class="about-row">
+              <dt class="hud-label">FULL NAME</dt>
+              <dd>Field-Rydberg Atom Sensor Toolkit</dd>
+            </div>
+            <div class="about-row">
+              <dt class="hud-label">DEVELOPER</dt>
+              <dd>NolinReid</dd>
+            </div>
+            <div class="about-row">
+              <dt class="hud-label">CO-DEVELOPED</dt>
+              <dd>Codex · Antigravity</dd>
+            </div>
+            <div class="about-row">
+              <dt class="hud-label">VERSION</dt>
+              <dd class="mono-val">V2.9.1</dd>
+            </div>
+            <div class="about-row">
+              <dt class="hud-label">LICENSE</dt>
+              <dd class="mono-val">All Rights Reserved（闭源）</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Column 2: Native Platforms -->
+        <div class="footer-cell">
+          <span class="hud-label cell-kicker">02 / NATIVE ARCHITECTURE</span>
+          <h3 class="footer-heading">双端原生架构</h3>
+          <p class="footer-text">
+            <strong>Windows 端</strong>基于原生 <strong>WinUI 3 / .NET 10</strong> 构建，独立安装包内置 Python / ARC 计算环境，现已开放下载。
+          </p>
+          <p class="footer-text">
+            <strong>macOS 端</strong>采用原生 <strong>SwiftUI</strong> 构建，<strong>即将上线</strong>。双端共享极简 <code>.field + csv</code> 跨平台工程格式，实验工程无缝互通。
+          </p>
+          <p class="footer-text">
+            硬件实时采集基于本地官方 PicoSDK 驱动；日常离线处理断网即可完整使用。
+          </p>
+        </div>
+
+        <!-- Column 3: Privacy & Navigation -->
+        <div class="footer-cell">
+          <span class="hud-label cell-kicker">03 / PRIVACY &amp; LINKS</span>
+          <h3 class="footer-heading">隐私承诺与导航</h3>
+          <p class="footer-text">
+            所有波形采集、曲线拟合、能级扫描与工程文件均在<strong>本机完全离线运行</strong>，无需登录账号，零统计 SDK、零云端上传。
+          </p>
+          <nav class="footer-links" aria-label="快速导航">
+            <a href="https://github.com/NolinReid1999/Field/releases/latest" target="_blank" rel="noopener noreferrer" class="footer-link-row">
+              <span>下载 Windows 安装包（v2.9.1）</span>
+              <span class="hud-label">RELEASE ↗</span>
+            </a>
+            <a href="https://github.com/NolinReid1999/Field" target="_blank" rel="noopener noreferrer" class="footer-link-row">
+              <span>GitHub 发布仓库</span>
+              <span class="hud-label">REPO ↗</span>
+            </a>
+            <a href="https://nolinreid1999.github.io/CurvePlot/" target="_blank" rel="noopener noreferrer" class="footer-link-row">
+              <span>协同绘图工具 · CurvePlot</span>
+              <span class="hud-label">CURVE ↗</span>
+            </a>
+            <a href="https://nolinreid1999.github.io/Plane/" target="_blank" rel="noopener noreferrer" class="footer-link-row">
+              <span>桌面视觉工作台 · Plane</span>
+              <span class="hud-label">PLANE ↗</span>
+            </a>
+            <a href="./privacy.html" class="footer-link-row footer-link-accent">
+              <span>完整隐私政策（中 / EN）</span>
+              <span class="hud-label">POLICY ↗</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <footer class="bottom-bar">
+        <div class="bottom-brand">
+          <img src="./assets/app-icon.png" alt="" width="20" height="20" class="bottom-icon" />
+          <span class="hud-label">© 2026 FIELD-RYDBERG ATOM SENSOR TOOLKIT · NOLINREID</span>
+        </div>
+        <div class="bottom-right">
+          <a href="./privacy.html" class="hud-label">隐私政策</a>
+          <span class="hud-label hud-faint">WINUI 3 · SWIFTUI SOON · LOCAL-FIRST</span>
+          <button type="button" class="theme-chip hud-label" id="themeToggleBottom">切换深色蓝图</button>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Minimal Architectural Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="界面大图预览">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <span class="hud-label" id="lightboxCaption">PREVIEW</span>
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-btn hud-label" id="lightboxPrev" aria-label="上一页">← PREV</button>
+          <button type="button" class="lightbox-btn hud-label" id="lightboxNext" aria-label="下一页">NEXT →</button>
+          <button type="button" class="lightbox-btn hud-label" id="lightboxClose">ESC / 关闭 ×</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
