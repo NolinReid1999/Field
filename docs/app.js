@@ -202,6 +202,62 @@
   let activeArcTabId = "arc-single";
   const preloaded = new Set();
 
+  // Auto-rotation state for left sidebar tabs
+  const AUTO_ROTATE_INTERVAL_MS = 3500;
+  const CLICK_PAUSE_MS = 5000;
+  let autoRotateTimer = null;
+  let resumeTimer = null;
+  let isPausedByClick = false;
+
+  function updateHintLabel() {
+    if (!mockupHint) return;
+    const isArc = SIDEBAR_PAGES[activePageIndex]?.id === "arc";
+    if (isPausedByClick) {
+      mockupHint.textContent = "已暂停自动轮换（5 秒后恢复）";
+      mockupHint.classList.add("is-paused");
+    } else {
+      mockupHint.textContent = isArc
+        ? "自动轮换中 · 点击左侧导航或顶部 ARC 标签暂停 5 秒"
+        : "自动轮换中 · 点击左侧导航暂停 5 秒";
+      mockupHint.classList.remove("is-paused");
+    }
+  }
+
+  function stopAutoRotateTimer() {
+    if (autoRotateTimer !== null) {
+      clearInterval(autoRotateTimer);
+      autoRotateTimer = null;
+    }
+  }
+
+  function startAutoRotateTimer() {
+    stopAutoRotateTimer();
+    autoRotateTimer = setInterval(() => {
+      if (document.hidden || isPausedByClick || lightbox?.classList.contains("is-open")) return;
+      selectPage(activePageIndex + 1, { fromUser: false });
+    }, AUTO_ROTATE_INTERVAL_MS);
+  }
+
+  function pauseAutoRotateForClick() {
+    isPausedByClick = true;
+    stopAutoRotateTimer();
+    if (resumeTimer !== null) {
+      clearTimeout(resumeTimer);
+      resumeTimer = null;
+    }
+    updateHintLabel();
+    resumeTimer = setTimeout(() => {
+      resumeTimer = null;
+      isPausedByClick = false;
+      if (!document.hidden && !lightbox?.classList.contains("is-open")) {
+        selectPage(activePageIndex + 1, { fromUser: false });
+      } else {
+        updateHintLabel();
+      }
+      startAutoRotateTimer();
+    }, CLICK_PAUSE_MS);
+  }
+
   function preloadSrc(src) {
     if (!src || preloaded.has(src)) return;
     preloaded.add(src);
@@ -225,7 +281,7 @@
       btn.title = `切换至：${page.title}`;
       btn.setAttribute("aria-label", `切换至 ${page.title}`);
       btn.addEventListener("mouseenter", () => preloadSrc(page.src));
-      btn.addEventListener("click", () => selectPage(idx));
+      btn.addEventListener("click", () => selectPage(idx, { fromUser: true }));
       hotspotLayer.appendChild(btn);
       sidebarHotspots.push(btn);
 
@@ -248,7 +304,7 @@
       btn.title = `切换至：${tab.title}`;
       btn.setAttribute("aria-label", `切换至 ${tab.title}`);
       btn.addEventListener("mouseenter", () => preloadSrc(tab.src));
-      btn.addEventListener("click", () => selectArcTab(tab.id));
+      btn.addEventListener("click", () => selectArcTab(tab.id, { fromUser: true }));
       hotspotLayer.appendChild(btn);
       arcTabHotspots.push({ id: tab.id, el: btn });
     });
@@ -280,11 +336,7 @@
 
     if (fieldMockup) fieldMockup.classList.toggle("is-arc-page", isArc);
     if (arcSubToolbar) arcSubToolbar.hidden = !isArc;
-    if (mockupHint) {
-      mockupHint.textContent = isArc
-        ? "点击左侧导航或顶部 ARC 标签切换"
-        : "点击左侧导航栏切换页面";
-    }
+    updateHintLabel();
 
     if (fieldScreenImg) {
       fieldScreenImg.classList.add("is-swapping");
@@ -318,40 +370,48 @@
     if (isArc) ARC_TABS.forEach((t) => preloadSrc(t.src));
   }
 
-  function selectPage(index) {
+  function selectPage(index, options = {}) {
     activePageIndex = (index + SIDEBAR_PAGES.length) % SIDEBAR_PAGES.length;
+    if (options.fromUser) pauseAutoRotateForClick();
     renderCurrentView();
   }
 
-  function selectArcTab(tabId) {
+  function selectArcTab(tabId, options = {}) {
     activeArcTabId = tabId;
     const arcIdx = SIDEBAR_PAGES.findIndex((p) => p.id === "arc");
     if (arcIdx >= 0) activePageIndex = arcIdx;
+    if (options.fromUser) pauseAutoRotateForClick();
     renderCurrentView();
   }
+
+  // Clicking anywhere on the interactive window also pauses auto-rotation for 5s
+  fieldMockup?.addEventListener("click", () => {
+    pauseAutoRotateForClick();
+  });
 
   quickGroupBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = SIDEBAR_PAGES.findIndex((p) => p.id === btn.dataset.jump);
-      if (idx >= 0) selectPage(idx);
+      if (idx >= 0) selectPage(idx, { fromUser: true });
     });
   });
 
   arcSubBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.arcTab) selectArcTab(btn.dataset.arcTab);
+      if (btn.dataset.arcTab) selectArcTab(btn.dataset.arcTab, { fromUser: true });
     });
   });
 
   mobileSelect?.addEventListener("change", () => {
-    selectPage(Number(mobileSelect.value));
+    selectPage(Number(mobileSelect.value), { fromUser: true });
   });
 
-  document.getElementById("prevPageBtn")?.addEventListener("click", () => selectPage(activePageIndex - 1));
-  document.getElementById("nextPageBtn")?.addEventListener("click", () => selectPage(activePageIndex + 1));
+  document.getElementById("prevPageBtn")?.addEventListener("click", () => selectPage(activePageIndex - 1, { fromUser: true }));
+  document.getElementById("nextPageBtn")?.addEventListener("click", () => selectPage(activePageIndex + 1, { fromUser: true }));
 
-  // Initial render
+  // Initial render & start auto-rotation
   renderCurrentView();
+  startAutoRotateTimer();
 
   // =========================================================================
   // RIGHT-EDGE VERTICAL DRAFTING RULER

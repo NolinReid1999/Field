@@ -677,6 +677,11 @@ code {
   font-size: 10px;
 }
 
+.meta-hint-tag.is-paused {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .workbench-meta {
   display: flex;
   align-items: center;
