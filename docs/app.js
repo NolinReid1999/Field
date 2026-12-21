@@ -59,6 +59,93 @@
   });
 
   // =========================================================================
+  // DYNAMIC GITHUB RELEASES DIRECT-DOWNLOAD RESOLVER (.dmg / .exe by suffix)
+  // =========================================================================
+  (function resolveLatestDownloads() {
+    const macLink = document.querySelector('[data-direct-download="macos"]');
+    const macMeta = document.querySelector('[data-direct-meta="macos"]');
+    const winLink = document.querySelector('[data-direct-download="windows"]');
+    const winMeta = document.querySelector('[data-direct-meta="windows"]');
+    if (!macLink && !winLink) return;
+
+    const API_URL = "https://api.github.com/repos/NolinReid1999/Field/releases?per_page=10";
+    const CACHE_KEY = "field-gh-releases-v1";
+    const CACHE_TTL_MS = 5 * 60 * 1000;
+
+    function pickAsset(releases, ext, preferTokens) {
+      for (const rel of releases) {
+        if (!rel || rel.draft || rel.prerelease || !Array.isArray(rel.assets)) continue;
+        const matches = rel.assets.filter(
+          (a) => a && typeof a.name === "string" && typeof a.browser_download_url === "string" &&
+            a.name.toLowerCase().endsWith(ext)
+        );
+        if (!matches.length) continue;
+        matches.sort((a, b) => {
+          const score = (n) => preferTokens.reduce((s, tok, i) => s + (n.toLowerCase().includes(tok) ? (preferTokens.length - i) : 0), 0);
+          return score(b.name) - score(a.name);
+        });
+        return { tag: rel.tag_name || "", asset: matches[0] };
+      }
+      return null;
+    }
+
+    function applyReleases(releases) {
+      if (!Array.isArray(releases)) return;
+      const published = releases.filter((r) => r && !r.draft && !r.prerelease);
+      if (!published.length) return;
+
+      const mac = pickAsset(published, ".dmg", ["arm64", "apple", "mac"]);
+      if (mac && macLink) {
+        macLink.href = mac.asset.browser_download_url;
+        macLink.title = `直接下载 ${mac.asset.name}`;
+        if (macMeta) {
+          macMeta.textContent = mac.tag ? `${mac.tag} · Apple Silicon .dmg ↓` : "Apple Silicon .dmg ↓";
+        }
+      }
+
+      const win = pickAsset(published, ".exe", ["setup", "x64", "win"]);
+      if (win && winLink) {
+        winLink.href = win.asset.browser_download_url;
+        winLink.title = `直接下载 ${win.asset.name}`;
+        if (winMeta) {
+          winMeta.textContent = win.tag ? `${win.tag} · Windows x64 .exe ↓` : "Windows x64 .exe ↓";
+        }
+      }
+
+      const latestTag = published[0]?.tag_name;
+      if (latestTag) {
+        const cleanTag = latestTag.replace(/^v/i, "");
+        document.querySelectorAll("[data-latest-version]").forEach((el) => {
+          const fmt = el.getAttribute("data-latest-version");
+          if (fmt === "upper") el.textContent = `V${cleanTag}`;
+          else if (fmt === "lower") el.textContent = `v${cleanTag}`;
+        });
+      }
+    }
+
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if (cached && Date.now() - cached.ts < CACHE_TTL_MS && Array.isArray(cached.data)) {
+        applyReleases(cached.data);
+        return;
+      }
+    } catch (_) {}
+
+    fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!Array.isArray(data)) return;
+        applyReleases(data);
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        } catch (_) {}
+      })
+      .catch(() => {
+        // Graceful fallback: keep default href pointing to /releases/latest
+      });
+  })();
+
+  // =========================================================================
   // 03 / UNIFIED INTERACTIVE FIELD WINDOW (Exact Pixel-Calibrated Hitboxes)
   // =========================================================================
   const SIDEBAR_PAGES = [
