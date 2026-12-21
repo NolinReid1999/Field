@@ -112,10 +112,23 @@
         }
       }
 
+      function compareSemver(a, b) {
+        const pa = String(a || "").replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+        const pb = String(b || "").replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+          const d = (pa[i] || 0) - (pb[i] || 0);
+          if (d !== 0) return d;
+        }
+        return 0;
+      }
+
       const latestTag = published[0]?.tag_name;
       if (latestTag) {
         const cleanTag = latestTag.replace(/^v/i, "");
         document.querySelectorAll("[data-latest-version]").forEach((el) => {
+          const currentVer = (el.textContent || "").trim().replace(/^v/i, "");
+          if (currentVer && compareSemver(cleanTag, currentVer) < 0) return;
           const fmt = el.getAttribute("data-latest-version");
           if (fmt === "upper") el.textContent = `V${cleanTag}`;
           else if (fmt === "lower") el.textContent = `v${cleanTag}`;
