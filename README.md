@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Windows（原生 WinUI 3 ） · macOS（原生 SwiftUI ）</strong>
+  <strong>Windows（原生 WinUI 3 · 已发布） · macOS（原生 SwiftUI · 已发布）</strong>
 </p>
 
 <p align="center">
@@ -36,18 +36,19 @@
 
 | 平台 | 界面框架 | 当前状态 | 说明 |
 | --- | --- | --- | --- |
-| **Windows (x64)** | 原生 **WinUI 3** | 已发布 | 独立安装包，内置 .NET 与 Python / ARC 计算环境 |
-| **macOS** | 原生 **SwiftUI** | 已发布 | 原生 macOS 体验，与 Windows 端 `.field` 工程文件完全互通 |
+| **Windows (x64)** | 原生 **WinUI 3** | 已发布（v2.9.3） | 独立安装包，内置 .NET 与 Python / ARC 计算环境 |
+| **macOS** | 原生 **SwiftUI** | 已发布（v2.9.3） | 原生 macOS 体验，与 Windows 端 `.field` 工程文件完全互通 |
 
 ---
 
 ## 下载与安装
 
-请前往本仓库右侧的 **[Releases](../../releases)** 页面下载最新版 Windows 安装程序：
+请前往本仓库右侧的 **[Releases](../../releases)** 页面或 [夸克网盘](https://pan.quark.cn/s/5d0c1d2fb703) 下载最新版安装程序：
 
-- 最新版本：**v2.9.1**
-- 安装文件：Field-2.9.1-Setup-x64.exe、Field-2.9.1-Mac.dmg
-
+- 最新版本：**v2.9.3**
+- Windows 安装文件：`Field-2.9.3-Setup-x64.exe`（64 位 Windows 安装版）
+- macOS 安装文件：`Field-2.9.3-Mac.dmg`（Apple Silicon）
+- 校验文件：`SHA256SUMS.txt`
 
 ### 系统要求
 
@@ -58,7 +59,7 @@
 ### 安装包 SHA-256 校验（PowerShell）
 
 ```powershell
-Get-FileHash .\Field-2.9.1-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\Field-2.9.3-Setup-x64.exe -Algorithm SHA256
 ```
 
 将输出的哈希值与 Release 中附带的 `SHA256SUMS.txt` 比对一致即可安装。
