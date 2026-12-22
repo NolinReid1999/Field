@@ -15,6 +15,8 @@
 <p align="center">
   <a href="https://nolinreid1999.github.io/Field/">官方网站与全页面交互预览</a>
   &nbsp;·&nbsp;
+  <a href="https://apps.microsoft.com/detail/9NGZM0HJF5WX">Microsoft Store</a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/NolinReid1999/Field/releases">下载安装包</a>
   &nbsp;·&nbsp;
   <a href="https://nolinreid1999.github.io/Field/privacy.html">隐私政策</a>
@@ -43,7 +45,7 @@
 
 ## 下载与安装
 
-请前往本仓库右侧的 **[Releases](../../releases)** 页面或 [夸克网盘](https://pan.quark.cn/s/5d0c1d2fb703) 下载最新版安装程序：
+请前往 **[Microsoft Store](https://apps.microsoft.com/detail/9NGZM0HJF5WX)**、本仓库右侧的 **[Releases](../../releases)** 页面或 [夸克网盘](https://pan.quark.cn/s/5d0c1d2fb703) 下载最新版安装程序：
 
 - 最新版本：**v2.9.4**
 - Windows 安装文件：`Field-2.9.4-Setup-x64.exe`（64 位 Windows 安装版）
