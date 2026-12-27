@@ -12,12 +12,16 @@
   <strong>Windows（原生 WinUI 3 · 已发布） · macOS（原生 SwiftUI · 已发布）</strong>
 </p>
 
+> [!IMPORTANT]
+> ### 🌐 官方网站：👉 [点击进入 Field 官方网站（15 页实机交互预览 & 全部下载渠道）](https://nolinreid1999.github.io/Field/)
+> ### 🪟 Windows 用户推荐：👉 优先安装 [**Microsoft Store 微软商店版**](https://apps.microsoft.com/detail/9NGZM0HJF5WX)（微软签名认证、自动静默更新、无需手动下载）
+
 <p align="center">
-  <a href="https://nolinreid1999.github.io/Field/">官方网站与全页面交互预览</a>
+  <a href="https://nolinreid1999.github.io/Field/">官方网站</a>
   &nbsp;·&nbsp;
-  <a href="https://apps.microsoft.com/detail/9NGZM0HJF5WX">Microsoft Store</a>
+  <a href="https://apps.microsoft.com/detail/9NGZM0HJF5WX">Microsoft Store（Win 推荐）</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/NolinReid1999/Field/releases">下载安装包</a>
+  <a href="https://github.com/NolinReid1999/Field/releases">GitHub Releases</a>
   &nbsp;·&nbsp;
   <a href="https://nolinreid1999.github.io/Field/privacy.html">隐私政策</a>
 </p>
@@ -45,12 +49,9 @@
 
 ## 下载与安装
 
-请前往 **[Microsoft Store](https://apps.microsoft.com/detail/9NGZM0HJF5WX)**、本仓库右侧的 **[Releases](../../releases)** 页面或 [夸克网盘](https://pan.quark.cn/s/5d0c1d2fb703) 下载最新版安装程序：
-
-- 最新版本：**v2.9.5**
-- Windows 安装文件：`Field-2.9.5-Setup-x64.exe`（64 位 Windows 安装版）
-- macOS 安装文件：`Field-2.9.5-Mac.dmg`（Apple Silicon）
-- 校验文件：`SHA256SUMS.txt` / `Field-2.9.5-Mac-sha256.txt`
+- **Windows（强烈推荐）**：前往 **[Microsoft Store 微软商店](https://apps.microsoft.com/detail/9NGZM0HJF5WX)** 一键安装，支持商店自动更新与微软签名认证；如需离线安装包，可前往 **[Releases](../../releases)** 或 [夸克网盘](https://pan.quark.cn/s/5d0c1d2fb703) 下载 `Field-2.9.5-Setup-x64.exe`
+- **macOS（Apple Silicon）**：前往 **[Releases](../../releases)**、**[官方网站](https://nolinreid1999.github.io/Field/)** 或 [夸克网盘](https://pan.quark.cn/s/5d0c1d2fb703) 下载 `Field-2.9.5-Mac.dmg`
+- 最新版本：**v2.9.5** · 校验文件：`SHA256SUMS.txt` / `Field-2.9.5-Mac-sha256.txt`
 
 ### 系统要求
 
