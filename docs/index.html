@@ -198,14 +198,14 @@
             </div>
           </summary>
           <div class="card-drawer">
-            <p class="card-desc">支持示波器实时运行/单次触发与本地波形归档，极简工程仅含 <code>.field</code> 与 <code>csv</code> 文件夹，Windows 与 macOS 间直接打开互通。</p>
+            <p class="card-desc">3×2 等分采集控制区整合通道、时基、触发、二阶低通与降采样；支持侧边栏收起/展开与空闲窗口智能复用，极简工程仅含 <code>.field</code> 与 <code>csv</code>，Windows 与 macOS 完全互通。</p>
             <ul class="spec-checklist">
-              <li>PicoScope 双通道实时采集</li>
-              <li>二阶低通滤波、帧平均与标尺</li>
+              <li>PicoScope 双通道实时采集与逐位步进</li>
+              <li>独立二阶低通滤波、帧平均与空态标尺</li>
               <li>单文件支持最高 210 万采样点</li>
               <li>CSV 导入向导与多列 X/Y 轴指定</li>
-              <li>按分组管理、按月筛选与实时搜索</li>
-              <li>与 CurvePlot 一键双向联动编辑</li>
+              <li>可收起左侧导航与空闲窗口智能复用</li>
+              <li>与 CurvePlot 一键双向多列联动编辑</li>
             </ul>
           </div>
         </details>
@@ -235,13 +235,13 @@
             </div>
           </summary>
           <div class="card-drawer">
-            <p class="card-desc">EIT 频率标定系数可多次平均并全局同步至 Stark shift 与 ATS 页面；AC/DC-Stark 自动根据 <code>L / j</code> 列出全部 <code>mⱼ</code> 子能级并在图上双行标注频移与电场。</p>
+            <p class="card-desc">EIT 频率标定系数支持跨采样率均值归一并全局同步至 Stark shift 与 ATS 页面；AC/DC-Stark 按 <code>L / j</code> 全列出 <code>mⱼ</code>，支持红移态一键同步取负与可拖拽双行标注。</p>
             <ul class="spec-checklist">
-              <li>EIT 双峰自动/手动拟合与均值应用</li>
+              <li>EIT 双峰自动/手动拟合与跨采样率均值</li>
               <li>Stark shift 选峰频差与按文件分组平均</li>
               <li>AC-Stark 多 mⱼ 交流能级扫描与反推</li>
               <li>DC-Stark 静电场能级谱与极化率分析</li>
-              <li>频移与场强双行标注与交点导出</li>
+              <li>支持红移态同步取负与可拖拽双行标注</li>
               <li>各绘图区支持坐标轴标题自定义</li>
             </ul>
           </div>
@@ -272,14 +272,14 @@
             </div>
           </summary>
           <div class="card-drawer">
-            <p class="card-desc">覆盖低频工频/外差标定与微波 ATS 线性标定，支持固定横/纵截距与固定斜率约束；联动 Welch 噪声谱自动换算各频点电场灵敏度并一键复制。</p>
+            <p class="card-desc">覆盖低频工频 / 单锚点外差重标定与微波独立快照线性标定，兼容 `-200 dBm` 弱信号拟合与全局稳健算法；联动 Welch 噪声谱（<code>PSD = ASD²</code>）自动换算多频点电场灵敏度。</p>
             <ul class="spec-checklist">
-              <li>Sin 正弦拟合与固定频率模式</li>
-              <li>ATS 劈裂场强计算与功率分组平均</li>
-              <li>低频工频/外差与微波线性标定</li>
-              <li>支持固定截距、过原点与固定斜率</li>
+              <li>Sin 默认幅值拟合与固定频率模式</li>
+              <li>ATS 峰值场强 E₀ 拟合与功率分组平均</li>
+              <li>低频工频 / 单锚点外差与微波独立快照</li>
+              <li>固定截距/斜率约束与全局稳健算法</li>
               <li>Welch ASD/PSD 与 Hz/kHz/MHz 标注</li>
-              <li>k₁/k₂ 联合灵敏度卡片与一键复制</li>
+              <li>k₁/k₂ 联合灵敏度卡片与多频点一键复制</li>
             </ul>
           </div>
         </details>
@@ -309,9 +309,9 @@
             </div>
           </summary>
           <div class="card-drawer">
-            <p class="card-desc">安装包内置完整 ARC（Alkali Rydberg Calculator）运行环境，量子数 n/L/j 同行均分、mⱼ 按钮直选，图表与数据支持 CSV / PNG 导出。</p>
+            <p class="card-desc">安装包内置完整 ARC（Alkali Rydberg Calculator）运行环境，涵盖单光子跃迁超精细修正、双光子激发与四项原子属性，量子数 <code>n/L/j</code> 同行均分、<code>mⱼ</code> 按钮直选，支持 CSV / PNG 导出。</p>
             <ul class="spec-checklist">
-              <li>单光子跃迁频率、偶极矩与 Rabi 频率</li>
+              <li>单光子跃迁频率、HFS 修正与 Rabi 频率</li>
               <li>双光子阶梯激发 / EIT 参数与光频移</li>
               <li>邻近微波 / RF 跃迁批量检索与排序</li>
               <li>对态相互作用能级与 C₆ / 阻塞半径</li>
@@ -435,10 +435,10 @@
           <span class="hud-label cell-kicker">02 / NATIVE ARCHITECTURE</span>
           <h3 class="footer-heading">双端原生架构</h3>
           <p class="footer-text">
-            <strong>Windows 端</strong>基于原生 <strong>WinUI 3 / .NET 10</strong> 构建，独立安装包内置 Python / ARC 计算环境，现已开放下载。
+            <strong>Windows 端</strong>基于原生 <strong>WinUI 3 / .NET 10</strong> 构建，内置 Python / ARC 计算环境，支持 Microsoft Store 与 GitHub Releases 双通道自动更新。
           </p>
           <p class="footer-text">
-            <strong>macOS 端</strong>采用原生 <strong>SwiftUI</strong> 构建，现已开放下载。双端共享极简 <code>.field + csv</code> 跨平台工程格式，实验工程无缝互通。
+            <strong>macOS 端</strong>采用原生 <strong>SwiftUI</strong>（Apple Silicon）构建，内置 Python 3.13 / ARC 运行环境与在线更新校验。双端共享极简 <code>.field + csv</code> 跨平台工程格式，实验工程无缝互通。
           </p>
           <p class="footer-text">
             硬件实时采集基于本地官方 PicoSDK 驱动；日常离线处理断网即可完整使用。

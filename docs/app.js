@@ -165,13 +165,13 @@
     {
       id: "scope", group: "scope", title: "采集模式",
       src: "./assets/screens/01-scope.webp",
-      desc: "实时连接 PicoScope 示波器或回放演示波形，支持双通道滤波、平均、标尺测量、导出 CSV/PNG 及一键发送至各拟合页。",
+      desc: "实时连接 PicoScope 示波器或离线回放波形，3×2 卡片整合通道、时基、逐位步进、二阶低通与处理，支持单/双通道快捷发送至各拟合页。",
       box: { left: 0.9434, top: 19.6237, width: 12.9204, height: 3.4274 }
     },
     {
       id: "library", group: "scope", title: "本地模式",
       src: "./assets/screens/02-library.webp",
-      desc: "管理本工程全部 CSV 波形（单文件支持 210 万点），支持导入向导、多列 X/Y 轴指定、按分组归档、按月筛选及 CurvePlot 联动。",
+      desc: "管理本工程全部 CSV 波形（单文件支持 210 万点），支持导入向导、多列 X/Y 轴指定、按分组归档、按日/按月筛选及 CurvePlot 多列双向联动。",
       box: { left: 0.9434, top: 23.1183, width: 12.9204, height: 3.4274 }
     },
     {
@@ -183,7 +183,7 @@
     {
       id: "eit", group: "eit", title: "EIT 标定",
       src: "./assets/screens/04-eit.webp",
-      desc: "自动或手动双峰洛伦兹拟合，支持计算多组标定系数平均值并一键全局应用到 Stark shift 与 ATS 场强拟合页。",
+      desc: "自动或手动双峰洛伦兹拟合，支持跨采样率均值归一与一键全局应用至 Stark shift 及 ATS 场强拟合页。",
       box: { left: 0.9434, top: 34.4758, width: 12.9204, height: 3.4274 }
     },
     {
@@ -195,61 +195,61 @@
     {
       id: "ac-stark", group: "eit", title: "AC-Stark",
       src: "./assets/screens/06-ac-stark.webp",
-      desc: "Floquet / Shirley 交流电场 Stark 能级扫描，n/L/j 同行均分且 mⱼ 多选按钮化，图上双行标注频移与反推电场。",
+      desc: "Floquet / Shirley 交流电场 Stark 能级扫描，n/L/j 同行均分且 mⱼ 多选按钮化，支持「同步并取负（红移态）」与可拖拽双行标注。",
       box: { left: 0.9434, top: 41.5323, width: 12.9204, height: 3.4274 }
     },
     {
       id: "dc-stark", group: "eit", title: "DC-Stark",
       src: "./assets/screens/07-dc-stark.webp",
-      desc: "静电场 Stark 能级谱计算与二次极化率拟合，支持全列出 mⱼ 单选按钮、频移反推静电场与本征态成分查看。",
+      desc: "静电场 Stark 能级谱计算与二次极化率拟合，支持全列出 mⱼ 单选按钮、红移态同步取负、频移反推静电场与本征态成分查看。",
       box: { left: 0.9434, top: 45.0269, width: 12.9204, height: 3.4274 }
     },
     {
       id: "sin", group: "sin", title: "Sin 正弦拟合",
       src: "./assets/screens/08-sin.webp",
-      desc: "支持自动或固定频率正弦曲线拟合，提取最大值/幅值/峰峰值及残差 RMS，按文件分组记录并支持方差统计。",
+      desc: "默认采用幅值口径执行自动或固定频率正弦曲线拟合，提取幅值/峰峰值/最大值及残差 RMS，按文件分组记录并支持方差统计。",
       box: { left: 0.9434, top: 52.8226, width: 12.9204, height: 3.4274 }
     },
     {
       id: "lowfreq", group: "sin", title: "低频线性标定",
       src: "./assets/screens/09-lowfreq.webp",
-      desc: "同步 Sin 拟合读数完成工频（极板电压/间距）或外差模式线性标定，支持截距/斜率约束、正反算与 CSV/PNG 导出。",
+      desc: "同步 Sin 拟合读数完成工频（极板电压/间距）或外差单锚点 √W 重标定，支持截距/斜率约束、正反算与 CSV/PNG 导出。",
       box: { left: 0.9434, top: 56.3172, width: 12.9204, height: 3.4274 }
     },
     {
       id: "noise", group: "sin", title: "噪声谱",
       src: "./assets/screens/10-noise.webp",
-      desc: "基于 Welch 法计算 ASD、PSD 与时域波形，支持 Hz / kHz / MHz 单位切换与多频点实时图上气泡标注。",
+      desc: "基于 Welch 法计算 ASD、PSD（严格满足 PSD = ASD²）与时域波形，支持 Hz / kHz / MHz 单位切换与多频点实时图上气泡标注。",
       box: { left: 0.9434, top: 59.8790, width: 12.9204, height: 3.4274 }
     },
     {
       id: "sensitivity", group: "sin", title: "灵敏度计算",
       src: "./assets/screens/11-sensitivity.webp",
-      desc: "联合 Stark 场强校准 k₁、Sin 电压校准 k₂ 与噪声谱 ASD 自动换算电场灵敏度，支持多单位切换、@ 频率显示与一键复制。",
+      desc: "联合 Stark 场强校准 k₁、Sin 电压校准 k₂ 与多频点噪声谱 ASD 自动换算电场灵敏度，支持多单位切换、@ 频率显示与一键复制。",
       box: { left: 0.9434, top: 63.3737, width: 12.9204, height: 3.4274 }
     },
     {
       id: "ats", group: "ats", title: "ATS 场强拟合",
       src: "./assets/screens/12-ats.webp",
-      desc: "结合 EIT 标定系数与跃迁偶极矩，自动或手动拟合 Autler-Townes 劈裂并直接换算微波电场强度（V/m）。",
+      desc: "结合 EIT 标定系数与跃迁偶极矩，自动或手动拟合 Autler-Townes 劈裂并直接换算微波峰值电场强度 E₀（V/m）。",
       box: { left: 0.9434, top: 71.1694, width: 12.9204, height: 3.4274 }
     },
     {
       id: "microwave", group: "ats", title: "微波线性标定",
       src: "./assets/screens/13-microwave.webp",
-      desc: "同步 ATS 场强记录对 √P 与电场执行线性拟合，支持固定截距/斜率约束、场强反算及拟合结果导出。",
+      desc: "以独立同步快照管理 ATS 场强与 √P 数据点，支持超弱信号（-200 dBm）线性拟合、固定截距/斜率约束、场强反算及结果导出。",
       box: { left: 0.9434, top: 74.6640, width: 12.9204, height: 3.4274 }
     },
     {
       id: "settings", group: "settings", title: "设置",
       src: "./assets/screens/14-settings.webp",
-      desc: "统一配置浅色/深色主题、云母效果、全局线性拟合方式（最小二乘 / 绝对残差 / 双平方）、工程存储路径与 PicoScope 设备连接。",
+      desc: "统一配置浅色/深色主题、窗口材质、全局线性拟合方式（最小二乘 / 绝对残差 / 双平方）、工程存储路径与采集模式数据来源。",
       box: { left: 0.9434, top: 82.4597, width: 12.9204, height: 3.4274 }
     },
     {
       id: "about", group: "settings", title: "关于",
       src: "./assets/screens/15-about.webp",
-      desc: "查看当前版本号、最近三个版本的模块级更新日志与桌面框架运行信息。",
+      desc: "查看当前版本号、GitHub Releases 在线检查更新与 SHA-256 校验，以及近期各版本的模块级更新日志。",
       box: { left: 0.9434, top: 85.9543, width: 12.9204, height: 3.4274 }
     }
   ];
