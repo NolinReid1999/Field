@@ -13,13 +13,13 @@
 </p>
 
 > [!IMPORTANT]
-> ### 🌐 官方网站：👉 [点击进入 Field 官方网站（15 页实机交互预览 & 全部下载渠道）](https://nolinreid1999.github.io/Field/)
-> ### 🪟 Windows 用户推荐：👉 优先安装 [**Microsoft Store 微软商店版**](https://apps.microsoft.com/detail/9NGZM0HJF5WX)（微软签名认证、自动静默更新、无需手动下载）
+> ### 🌐 [点击进入 Field 官方网站](https://nolinreid1999.github.io/Field/)
+> ### 🪟 Windows 建议使用 [**Microsoft Store 微软商店版**](https://apps.microsoft.com/detail/9NGZM0HJF5WX)
 
 <p align="center">
   <a href="https://nolinreid1999.github.io/Field/">官方网站</a>
   &nbsp;·&nbsp;
-  <a href="https://apps.microsoft.com/detail/9NGZM0HJF5WX">Microsoft Store（Win 推荐）</a>
+  <a href="https://apps.microsoft.com/detail/9NGZM0HJF5WX">Microsoft Store</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/NolinReid1999/Field/releases">GitHub Releases</a>
   &nbsp;·&nbsp;
